@@ -22,7 +22,7 @@ class TestKasirIntegration(unittest.TestCase):
     def test_pembayaran_kurang(self):
         hasil = proses_pembayaran(70000, 50000)
         self.assertEqual(hasil, "Uang tidak cukup")
-
+        
     # Tes Case transaksi besar dan pembayaran lebih
     def test_transaksi_besar(self):
         harga = [100000, 200000]  # total = 300000
