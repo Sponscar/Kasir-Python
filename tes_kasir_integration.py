@@ -34,6 +34,13 @@ class TestKasirIntegration(unittest.TestCase):
 
         hasil = proses_pembayaran(total_akhir, 350000)
         self.assertEqual(hasil, 50000)
+        
+    # Tes Case Pembayaran dengan nilai desimal
+    def test_pembayaran_desimal(self):
+        total = 55555
+        total_akhir = hitung_total_akhir(total)
+        kembalian = proses_pembayaran(total_akhir, total_akhir + 0.5)
+        self.assertAlmostEqual(kembalian, 0.5)
 
 if __name__ == "__main__":
     unittest.main(argv=[''], exit=False)
